@@ -1,0 +1,865 @@
+<!-- templates/index.html (PART 1) -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Civix Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'DM Sans',sans-serif;
+background:#f5f9ff;
+color:#0f172a;
+}
+
+nav{
+background:white;
+padding:18px 50px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+box-shadow:0 4px 20px rgba(0,0,0,0.05);
+position:sticky;
+top:0;
+z-index:100;
+}
+
+.logo{
+font-family:'Syne',sans-serif;
+font-size:30px;
+font-weight:700;
+color:#2563eb;
+}
+
+.user-box{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.user-name{
+font-weight:600;
+color:#1e293b;
+}
+
+.logout-btn{
+padding:12px 18px;
+background:#2563eb;
+color:white;
+border-radius:12px;
+text-decoration:none;
+font-weight:600;
+}
+
+.container{
+width:90%;
+max-width:1400px;
+margin:auto;
+padding:40px 0;
+}
+
+.hero{
+background:linear-gradient(135deg,#2563eb,#60a5fa);
+padding:45px;
+border-radius:30px;
+color:white;
+margin-bottom:30px;
+}
+
+.hero h1{
+font-size:48px;
+font-family:'Syne',sans-serif;
+margin-bottom:10px;
+}
+
+.hero p{
+font-size:18px;
+opacity:0.95;
+}
+
+.menu{
+display:flex;
+gap:15px;
+margin:30px 0;
+flex-wrap:wrap;
+}
+
+.menu-btn{
+padding:14px 22px;
+background:white;
+border:1px solid #dbeafe;
+border-radius:14px;
+font-weight:700;
+cursor:pointer;
+transition:0.3s;
+}
+
+.menu-btn:hover{
+background:#2563eb;
+color:white;
+}
+
+.section{
+display:none;
+}
+
+.active{
+display:block;
+}
+
+.card{
+background:white;
+padding:28px;
+border-radius:24px;
+box-shadow:0 8px 30px rgba(0,0,0,0.05);
+margin-bottom:25px;
+border:1px solid #e2e8f0;
+}
+
+.section-title{
+font-size:28px;
+font-family:'Syne',sans-serif;
+margin-bottom:20px;
+color:#1e3a8a;
+}
+
+.search-box{
+display:flex;
+gap:10px;
+margin-bottom:25px;
+flex-wrap:wrap;
+}
+
+.search-box input{
+flex:1;
+padding:15px;
+border-radius:14px;
+border:1px solid #cbd5e1;
+outline:none;
+}
+
+.search-box button{
+padding:15px 24px;
+border:none;
+background:#2563eb;
+color:white;
+border-radius:14px;
+cursor:pointer;
+font-weight:700;
+}
+
+.filter-box{
+display:flex;
+gap:10px;
+margin-top:10px;
+flex-wrap:wrap;
+}
+
+.filter-box select{
+padding:12px;
+border-radius:12px;
+border:1px solid #cbd5e1;
+}
+
+.form-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+}
+
+input,
+textarea{
+width:100%;
+padding:16px;
+border:1px solid #cbd5e1;
+border-radius:14px;
+font-size:15px;
+outline:none;
+margin-bottom:15px;
+}
+
+textarea{
+height:130px;
+resize:none;
+}
+
+.submit-btn{
+width:100%;
+padding:16px;
+background:#2563eb;
+color:white;
+border:none;
+border-radius:16px;
+font-size:16px;
+font-weight:700;
+cursor:pointer;
+}
+
+.complaint-card{
+background:#f8fbff;
+padding:22px;
+border-radius:20px;
+border:1px solid #dbeafe;
+margin-bottom:18px;
+}
+
+.complaint-top{
+display:flex;
+justify-content:space-between;
+flex-wrap:wrap;
+margin-bottom:12px;
+}
+
+.badge{
+padding:8px 14px;
+border-radius:30px;
+font-size:13px;
+font-weight:700;
+}
+
+.Pending{
+background:#fef3c7;
+color:#92400e;
+}
+
+.Working{
+background:#dbeafe;
+color:#1d4ed8;
+}
+
+.Completed{
+background:#dcfce7;
+color:#15803d;
+}
+
+.priority{
+background:#fee2e2;
+color:#b91c1c;
+}
+
+.upvote-btn{
+background:#2563eb;
+color:white;
+border:none;
+padding:10px 14px;
+border-radius:10px;
+cursor:pointer;
+font-weight:700;
+margin-top:15px;
+}
+
+.complaint-img{
+width:160px;
+border-radius:16px;
+margin-top:15px;
+}
+
+.department-grid{
+display:grid;
+grid-template-columns:
+repeat(auto-fit,minmax(200px,1fr));
+gap:15px;
+margin-top:20px;
+}
+
+.department-card{
+background:#eff6ff;
+padding:20px;
+border-radius:18px;
+text-align:center;
+border:1px solid #bfdbfe;
+}
+
+.department-card h3{
+margin-top:10px;
+color:#1d4ed8;
+}
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:35px;
+}
+
+.form-grid{
+grid-template-columns:1fr;
+}
+
+nav{
+padding:20px;
+flex-direction:column;
+gap:15px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+🏛️ Civix
+</div>
+
+<div class="user-box">
+
+<div class="user-name">
+👤 {{ user_name }}
+</div>
+
+<a href="/logout" class="logout-btn">
+Logout
+</a>
+
+</div>
+
+</nav>
+
+<div class="container">
+
+<div class="hero">
+
+<h1>
+Smart Civic Complaint System
+</h1>
+
+<p>
+AI-powered citizen complaint tracking & grievance platform
+</p>
+
+</div>
+
+<div class="menu">
+
+<button class="menu-btn"
+onclick="showSection('home')">
+🏠 Home
+</button>
+
+<button class="menu-btn"
+onclick="showSection('file')">
+📋 File Complaint
+</button>
+
+<button class="menu-btn"
+onclick="showSection('my')">
+🧾 My Complaints
+</button>
+
+</div>
+<!-- templates/index.html (PART 2) -->
+<!-- CONTINUE BELOW PART 1 -->
+
+<!-- ========================= -->
+<!-- HOME SECTION -->
+<!-- ========================= -->
+
+<div id="home" class="section active">
+
+<div class="card">
+
+<div class="section-title">
+🌍 All Complaints
+</div>
+
+<form action="/search" method="GET">
+
+<div class="search-box">
+
+<input
+type="text"
+name="keyword"
+placeholder="Search complaints, department, location...">
+
+<button type="submit">
+Search
+</button>
+
+</div>
+
+</form>
+
+<form action="/filter" method="GET">
+
+<div class="filter-box">
+
+<select name="status">
+
+<option value="">
+All Status
+</option>
+
+<option value="Pending">
+Pending
+</option>
+
+<option value="Working">
+Work in Progress
+</option>
+
+<option value="Completed">
+Completed
+</option>
+
+</select>
+
+<select name="department">
+
+<option value="">
+All Departments
+</option>
+
+<option value="water">
+Water
+</option>
+
+<option value="electricity">
+Electricity
+</option>
+
+<option value="police">
+Police
+</option>
+
+<option value="pwd">
+PWD
+</option>
+
+<option value="cleanliness">
+Cleanliness
+</option>
+
+</select>
+
+<button type="submit">
+Apply Filter
+</button>
+
+</div>
+
+</form>
+
+</div>
+
+<!-- ALL COMPLAINTS -->
+
+{% for complaint in complaints %}
+
+<div class="complaint-card">
+
+<div class="complaint-top">
+
+<div>
+
+<h3>
+{{ complaint.dept_icon }}
+{{ complaint.dept_name }}
+</h3>
+
+<p>
+👤 Posted by:
+<b>{{ complaint.user_name }}</b>
+</p>
+
+<p>
+🎫 Ticket:
+{{ complaint.id }}
+</p>
+
+</div>
+
+<div>
+
+<span class="badge {{ complaint.status }}">
+{{ complaint.status }}
+</span>
+
+<br><br>
+
+<span class="badge priority">
+{{ complaint.priority }}
+Priority
+</span>
+
+</div>
+
+</div>
+
+<p style="margin-top:10px;">
+📝
+{{ complaint.complaint_text }}
+</p>
+
+<br>
+
+<p>
+📍
+{{ complaint.location }}
+</p>
+
+<p>
+📞
+{{ complaint.phone }}
+</p>
+
+<p>
+🕒
+{{ complaint.created_at }}
+</p>
+
+<p>
+👍 Upvotes:
+<b id="vote-{{ complaint.id }}">
+{{ complaint.upvotes }}
+</b>
+</p>
+
+<button
+class="upvote-btn"
+onclick="upvoteComplaint('{{ complaint.id }}')">
+
+👍 Upvote Same Issue
+
+</button>
+
+{% if complaint.image_url %}
+
+<br>
+
+<img
+src="{{ complaint.image_url }}"
+class="complaint-img">
+
+{% endif %}
+
+</div>
+
+{% endfor %}
+
+<!-- DEPARTMENTS -->
+
+<div class="card">
+
+<div class="section-title">
+🏢 Departments
+</div>
+
+<div class="department-grid">
+
+{% for key, dept in departments.items() %}
+
+<div class="department-card">
+
+<div style="font-size:50px;">
+{{ dept.icon }}
+</div>
+
+<h3>
+{{ dept.name }}
+</h3>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</div>
+<!-- templates/index.html (PART 3) -->
+<!-- CONTINUE BELOW PART 2 -->
+
+<!-- ========================= -->
+<!-- FILE COMPLAINT SECTION -->
+<!-- ========================= -->
+
+<div id="file" class="section">
+
+<div class="card">
+
+<div class="section-title">
+📋 File Complaint
+</div>
+
+<form
+id="complaintForm"
+enctype="multipart/form-data">
+
+<div class="form-grid">
+
+<input
+type="text"
+name="phone"
+placeholder="Phone Number"
+required>
+
+<input
+type="text"
+name="location"
+placeholder="Complaint Location"
+required>
+
+</div>
+
+<textarea
+name="complaint_text"
+placeholder="Describe your complaint..."
+required></textarea>
+
+<label>
+Upload Image (Optional)
+</label>
+
+<br><br>
+
+<input
+type="file"
+name="photo">
+
+<br><br>
+
+<button
+type="submit"
+class="submit-btn">
+
+Submit Complaint
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+<!-- ========================= -->
+<!-- MY COMPLAINTS -->
+<!-- ========================= -->
+
+<div id="my" class="section">
+
+<div class="card">
+
+<div class="section-title">
+🧾 My Complaints
+</div>
+
+{% if my_complaints %}
+
+{% for complaint in my_complaints %}
+
+<div class="complaint-card">
+
+<div class="complaint-top">
+
+<div>
+
+<h3>
+{{ complaint.dept_icon }}
+{{ complaint.dept_name }}
+</h3>
+
+<p>
+🎫 Ticket:
+{{ complaint.id }}
+</p>
+
+</div>
+
+<div>
+
+<span class="badge {{ complaint.status }}">
+{{ complaint.status }}
+</span>
+
+</div>
+
+</div>
+
+<p>
+📝
+{{ complaint.complaint_text }}
+</p>
+
+<br>
+
+<p>
+📍
+{{ complaint.location }}
+</p>
+
+<p>
+📞
+{{ complaint.phone }}
+</p>
+
+<p>
+🕒
+{{ complaint.created_at }}
+</p>
+
+<p>
+🔥 Priority:
+<b>
+{{ complaint.priority }}
+</b>
+</p>
+
+{% if complaint.image_url %}
+
+<br>
+
+<img
+src="{{ complaint.image_url }}"
+class="complaint-img">
+
+{% endif %}
+
+</div>
+
+{% endfor %}
+
+{% else %}
+
+<p>
+No complaints found.
+</p>
+
+{% endif %}
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ========================= -->
+<!-- JAVASCRIPT -->
+<!-- ========================= -->
+
+<script>
+
+function showSection(sectionId){
+
+document
+.querySelectorAll('.section')
+.forEach(section => {
+
+section.classList.remove(
+'active'
+)
+
+})
+
+document
+.getElementById(sectionId)
+.classList.add(
+'active'
+)
+
+}
+
+document
+.getElementById(
+'complaintForm'
+)
+.addEventListener(
+'submit',
+async function(e){
+
+e.preventDefault()
+
+const formData =
+new FormData(this)
+
+const response =
+await fetch(
+'/submit_complaint',
+{
+method:'POST',
+body:formData
+}
+)
+
+const data =
+await response.json()
+
+if(data.success){
+
+alert(
+'Complaint Submitted!\nTicket ID: '
++ data.ticket_id
+)
+
+location.reload()
+
+}else{
+
+alert(
+'Something went wrong'
+)
+
+}
+
+})
+
+async function
+upvoteComplaint(
+complaintId
+){
+
+const response =
+await fetch(
+'/upvote/' +
+complaintId,
+{
+method:'POST'
+}
+)
+
+const data =
+await response.json()
+
+if(data.success){
+
+const voteElement =
+document.getElementById(
+'vote-' +
+complaintId
+)
+
+voteElement.innerText =
+parseInt(
+voteElement.innerText
+) + 1
+
+alert(
+'Complaint Upvoted'
+)
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

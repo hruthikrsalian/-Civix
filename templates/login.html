@@ -1,0 +1,271 @@
+<!-- templates/login.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Civix Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'DM Sans',sans-serif;
+background:linear-gradient(135deg,#e0f2fe,#f8fbff);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.container{
+width:100%;
+max-width:420px;
+}
+
+.card{
+background:white;
+padding:40px;
+border-radius:28px;
+box-shadow:0 15px 40px rgba(37,99,235,0.12);
+border:1px solid #dbeafe;
+}
+
+.logo{
+text-align:center;
+margin-bottom:20px;
+}
+
+.logo h1{
+font-family:'Syne',sans-serif;
+font-size:40px;
+color:#2563eb;
+}
+
+.logo p{
+margin-top:8px;
+color:#64748b;
+font-size:15px;
+}
+
+.input-group{
+margin-bottom:18px;
+}
+
+label{
+display:block;
+font-size:14px;
+font-weight:600;
+margin-bottom:8px;
+color:#334155;
+}
+
+input{
+width:100%;
+padding:15px;
+border:1px solid #cbd5e1;
+border-radius:14px;
+font-size:15px;
+outline:none;
+transition:0.3s;
+}
+
+input:focus{
+border-color:#2563eb;
+box-shadow:0 0 0 4px rgba(37,99,235,0.15);
+}
+
+button{
+width:100%;
+padding:16px;
+border:none;
+border-radius:16px;
+background:#2563eb;
+color:white;
+font-size:16px;
+font-weight:700;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#1d4ed8;
+transform:translateY(-2px);
+}
+
+.bottom-text{
+margin-top:20px;
+text-align:center;
+font-size:15px;
+color:#64748b;
+}
+
+.bottom-text a{
+color:#2563eb;
+text-decoration:none;
+font-weight:700;
+}
+
+.flash{
+background:#fee2e2;
+color:#b91c1c;
+padding:12px;
+border-radius:12px;
+margin-bottom:18px;
+font-size:14px;
+text-align:center;
+}
+
+.credentials{
+margin-top:25px;
+background:#eff6ff;
+padding:20px;
+border-radius:18px;
+border:1px solid #bfdbfe;
+}
+
+.credentials h3{
+color:#1d4ed8;
+font-size:18px;
+margin-bottom:10px;
+}
+
+.credentials p{
+font-size:13px;
+margin-bottom:6px;
+color:#475569;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="card">
+
+<div class="logo">
+
+<h1>
+🏛️ Civix
+</h1>
+
+<p>
+Smart Civic Complaint System
+</p>
+
+</div>
+
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+
+<div class="flash">
+{{ messages[0] }}
+</div>
+
+{% endif %}
+{% endwith %}
+
+<form method="POST">
+
+<div class="input-group">
+
+<label>
+Email Address
+</label>
+
+<input
+type="email"
+name="email"
+placeholder="Enter Email"
+required>
+
+</div>
+
+<div class="input-group">
+
+<label>
+Password
+</label>
+
+<input
+type="password"
+name="password"
+placeholder="Enter Password"
+required>
+
+</div>
+
+<button type="submit">
+Login
+</button>
+
+</form>
+
+<div class="bottom-text">
+
+Don't have an account?
+
+<a href="/register">
+Register
+</a>
+
+</div>
+
+<div class="credentials">
+
+<h3>
+Department Credentials
+</h3>
+
+<p>
+💧 water@civix.com / water123
+</p>
+
+<p>
+⚡ electricity@civix.com / electric123
+</p>
+
+<p>
+🛡️ police@civix.com / police123
+</p>
+
+<p>
+🏗️ pwd@civix.com / pwd123
+</p>
+
+<p>
+🧹 clean@civix.com / clean123
+</p>
+
+<br>
+
+<h3>
+Admin Login
+</h3>
+
+<p>
+👨‍💼 admin@civix.com / admin123
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>
